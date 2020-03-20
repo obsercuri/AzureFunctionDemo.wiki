@@ -47,3 +47,13 @@ Replace the default content of the new item with the following JSON.
     "url": "https://docs.microsoft.com/azure"
 }
 ```
+
+Add at least five different more web pages you would like to have in your DB.
+We will later access these values by a Azure Function, so choose id which is easy to remember.
+
+## Add a Function in your Function App
+
+Now we want to access the Cosmos DB, through an Input Binding in your Function
+
+Create a new Function:
+
