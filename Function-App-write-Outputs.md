@@ -26,4 +26,7 @@ Create a new Output Binding for the Storage Account:
 > IMPORTANT: To add the storage account click on new and choose the storage which you created at the beginning with the function app
 
 
+## Add the [code](https://github.com/obsercuri/AzureFunctionDemo/blob/master/add-bookmark.js) the the function
+
+
 
