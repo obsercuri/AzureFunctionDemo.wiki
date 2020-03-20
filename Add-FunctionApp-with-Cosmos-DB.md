@@ -58,3 +58,43 @@ Now we want to access the Cosmos DB, through an Input Binding in your Function
 Create a new Function:
 
 ![](https://github.com/obsercuri/AzureFunctionDemo/blob/master/images/addfunction_inportal.png)
+
+You can name it how ever you want. Leave the authentication at function level
+
+Now go to the "Integrate" section of your newly created Function:
+![](https://github.com/obsercuri/AzureFunctionDemo/blob/master/images/integrate.png)
+
+Add a new Input:
+![](https://github.com/obsercuri/AzureFunctionDemo/blob/master/images/input_binding_cos.png)
+
+IMPORTANT: Click on "new" next to _Azure Cosmos DB account connection_ 
+-> Select subscription and the created Cosmos DB account
+
+## Add the [code](https://github.com/obsercuri/AzureFunctionDemo/blob/master/find-bookmark.js) to the Azure Function
+```JavaScript
+module.exports = function (context, req) {
+    
+    const bookmark = context.bindings.bookmark
+    
+    if(bookmark){
+            context.res = {
+            body: { "url": bookmark.url },
+            headers: {
+            'Content-Type': 'application/json'
+            }
+        };
+    }
+    else {
+        
+        context.res = {
+            status: 404,
+            body : "No bookmarks found",
+            headers: {
+            'Content-Type': 'application/json'
+            }
+        };
+    }
+
+    context.done();
+};
+```
