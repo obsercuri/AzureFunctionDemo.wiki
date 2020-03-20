@@ -98,3 +98,8 @@ module.exports = function (context, req) {
     context.done();
 };
 ```
+
+## Try it out
+1. Select Get function URL at the top right, select default (Function key), and then select Copy to copy the function's URL.
+2. Paste the function URL you copied into your browser's address bar. Add the query string value &id=docs to the end of this URL and press the Enter key on your keyboard to execute the request. You should see a response that includes a URL to that resource.
+3. Replace &id=docs with &id=missing, and observe the response.
