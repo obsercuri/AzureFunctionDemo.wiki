@@ -20,6 +20,10 @@ Create the connection to the Cosmos DB
 
 Now we want to write the new entry to a Queue in this example we won't do anything with it. But from there you could trigger another function and use the queue entry to do something.
 
-Create a new Output Binding:
+Create a new Output Binding for the Storage Account:
+![](https://github.com/obsercuri/AzureFunctionDemo/blob/master/images/output_binding_storage_queue.png)
+
+> IMPORTANT: To add the storage account click on new and choose the storage which you created at the beginning with the function app
+
 
 
