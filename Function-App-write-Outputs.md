@@ -26,7 +26,45 @@ Create a new Output Binding for the Storage Account:
 > IMPORTANT: To add the storage account click on new and choose the storage which you created at the beginning with the function app
 
 
-## Add the [code](https://github.com/obsercuri/AzureFunctionDemo/blob/master/add-bookmark.js) the the function
+## Add the [code](https://github.com/obsercuri/AzureFunctionDemo/blob/master/add-bookmark.js) to the function
+```JavaScript
+module.exports = function (context, req) {
 
+    var bookmark = context.bindings.bookmark
+    if(bookmark){
+            context.res = {
+            status: 422,
+            body : "Bookmark already exists.",
+            headers: {
+            'Content-Type': 'application/json'
+            }
+        };
+    }
+    else {
+        
+        // Create a JSON string of our bookmark.
+        var bookmarkString = JSON.stringify({ 
+            id: req.body.id,
+            url: req.body.url
+        });
+
+        // Write this bookmark to our database.
+        context.bindings.newbookmark = bookmarkString;
+
+        // Push this bookmark onto our queue for further processing.
+        context.bindings.newmessage = bookmarkString;
+
+        // Tell the user all is well.
+        context.res = {
+            status: 200,
+            body : "bookmark added!",
+            headers: {
+            'Content-Type': 'application/json'
+            }
+        };
+    }
+    context.done();
+};
+```
 
 
