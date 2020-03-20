@@ -31,4 +31,19 @@ Create a Function and a CosmosDB
 | Container ID | Bookmarks	| Enter Bookmarks as the name for our new collection. |
 | Partition key | /id     |  nearest to you |
 
+## Add Example Data to Cosmos DB
 
+We've defined a container in our database called Bookmarks. We want to store a URL and ID in each item, like a list of web page bookmarks.
+
+You'll add data to the new container using Data Explorer.
+
+In Data Explorer, the new database appears in the Containers pane. Expand the func-io-learn-db database, expand the Bookmarks collection, select Items, and then select New Item.
+
+Replace the default content of the new item with the following JSON.
+
+```JSON
+{
+    "id": "docs",
+    "url": "https://docs.microsoft.com/azure"
+}
+```
