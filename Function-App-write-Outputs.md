@@ -13,3 +13,13 @@ Let's repeat what we did in the preceding unit to add an Azure Cosmos DB input b
 
 ![](https://github.com/obsercuri/AzureFunctionDemo/blob/master/images/input_binding_cos.png)
 
+## Add two output binding to the function
+
+Create the connection to the Cosmos DB
+![](https://github.com/obsercuri/AzureFunctionDemo/blob/master/images/output_binding_cos.png)
+
+Now we want to write the new entry to a Queue in this example we won't do anything with it. But from there you could trigger another function and use the queue entry to do something.
+
+Create a new Output Binding:
+
+
