@@ -57,3 +57,4 @@ Now we want to access the Cosmos DB, through an Input Binding in your Function
 
 Create a new Function:
 
+![](https://github.com/obsercuri/AzureFunctionDemo/blob/master/images/addfunction_inportal.png)
